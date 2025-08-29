@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Product Page</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      display: flex;
+      gap: 40px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+
+    /* Product Image Section */
+    .product-images {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .main-img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .thumbnail-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .thumbnail-container img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    .thumbnail-container img:hover {
+      border: 2px solid #007bff;
+    }
+
+    /* Product Details Section */
+    .product-details {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .product-details h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #007bff;
+      margin: 10px 0;
+    }
+
+    .description {
+      margin: 15px 0;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .quantity button {
+      width: 35px;
+      height: 35px;
+      border: none;
+      background: #007bff;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .quantity input {
+      width: 50px;
+      text-align: center;
+      margin: 0 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 5px;
+    }
+
+    .add-to-cart {
+      padding: 12px 20px;
+      background: #28a745;
+      color: #fff;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-to-cart:hover {
+      background: #218838;
+    }
+
+    .cart-message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #28a745;
+    }
+
+    /* More Products Section */
+    .more-products {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .more-products h2 {
+      margin-bottom: 20px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .product-card p {
+      color: #007bff;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    /* Footer Navigation */
+    .footer-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid #ddd;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: #444;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-nav a i {
+      font-size: 20px;
+      margin-bottom: 4px;
+      color: #007bff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .thumbnail-container {
+        justify-content: center;
+      }
+      .quantity {
+        justify-content: center;
+      }
+      .add-to-cart {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Product -->
+  <div class="container">
+    <div class="product-images">
+      <img src="https://via.placeholder.com/500" class="main-img" id="mainImage" alt="Product">
+      <div class="thumbnail-container">
+        <img src="https://rukminim2.flixcart.com/image/704/844/xif0q/shoe/l/y/w/-original-imagqsufpyggebrp.jpeg?q=90&crop=false" onclick="changeImage(this)">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20230320/ojRA/64189c00f997dde6f40ab88e/-473Wx593H-469404321-blackwhite-MODEL.jpg" onclick="changeImage(this)">
+        <img src="https://images.meesho.com/images/products/478028959/udraw_512.jpg" onclick="changeImage(this)">
+      </div>
+    </div>
+    <div class="product-details">
+      <h1>Stylish Sneakers</h1>
+      <p class="price">$59.99</p>
+      <p class="description">
+        These stylish sneakers are perfect for casual wear. Made with premium material for comfort and durability. Available in multiple colors.
+      </p>
+      <div class="quantity">
+        <button onclick="decreaseQty()">-</button>
+        <input type="text" id="qty" value="1">
+        <button onclick="increaseQty()">+</button>
+      </div>
+      <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+      <p class="cart-message" id="cartMessage"></p>
+    </div>
+  </div>
+
+  <!-- More Products Section -->
+  <div class="more-products">
+    <h2>More Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://triprindia.com/cdn/shop/files/TI.BRBLHN-D1451.jpg?v=1726317821" alt="Product">
+        <h3>Casual T-Shirt</h3>
+        <p>$19.99</p>
+      </div>
+      <div class="product-card">
+        <img src="https://www.titan.co.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dw61458d43/images/Titan/Catalog/90188AP01_1.jpg?sw=600&sh=600" alt="Product">
+        <h3>Smart Watch</h3>
+        <p>$99.99</p>
+      </div>
+      <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAVxvun9qVAxVrxvKBa1DPFMFj8eRLifDt0A&s" alt="Product">
+        <h3>Sports Backpack</h3>
+        <p>$39.99</p>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/51FNnHjzhQL._UF1000,1000_QL80_.jpg" alt="Product">
+        <h3>Wireless Headphones</h3>
+        <p>$79.99</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Navigation -->
+  <div class="footer-nav">
+    <a href="#"><i class="fas fa-home"></i> Home</a>
+    <a href="#"><i class="fas fa-user"></i> Profile</a>
+    <a href="#"><i class="fas fa-shopping-cart"></i> Cart</a>
+    <a href="#"><i class="fas fa-box"></i> Orders</a>
+  </div>
+
+  <script>
+    function changeImage(smallImg) {
+      document.getElementById("mainImage").src = smallImg.src;
+    }
+
+    function increaseQty() {
+      let qty = document.getElementById("qty");
+      qty.value = parseInt(qty.value) + 1;
+    }
+
+    function decreaseQty() {
+      let qty = document.getElementById("qty");
+      if (parseInt(qty.value) > 1) {
+        qty.value = parseInt(qty.value) - 1;
+      }
+    }
+
+    function addToCart() {
+      let qty = document.getElementById("qty").value;
+      document.getElementById("cartMessage").textContent = qty + " item(s) added to cart ✅";
+    }
+  </script>
+</body>
+</html>
